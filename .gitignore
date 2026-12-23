@@ -1,0 +1,14 @@
+# OS / editor noise
+.DS_Store
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj.user/
+
+# Large raw / cache / log artifacts
+*.rds
+*.log
+empirical/BIG5.zip
+empirical/BIG5/
+ACQ_main_cells/
+ACQ_sens_cells/
