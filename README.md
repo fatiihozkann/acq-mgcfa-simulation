@@ -6,6 +6,7 @@ Replication scripts, cell-level simulation summaries, formatted tables, and vect
 
 - **Author:** Fatih Ozkan, Department of Behavioral and Social Sciences, Tilman J. Fertitta Family College of Medicine, University of Houston, Houston, TX, USA
 - **ORCID:** [https://orcid.org/0000-0002-0762-1091](https://orcid.org/0000-0002-0762-1091)
+- **Zenodo Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.25548821](https://doi.org/10.5281/zenodo.25548821)
 - **Contact:** fozkan@central.uh.edu
 - **License:** MIT (code and documentation)
 
@@ -15,21 +16,25 @@ Replication scripts, cell-level simulation summaries, formatted tables, and vect
 .
 ├── scripts/
 │   ├── ACQ_sim_pilot.R          # Study 1: 256-cell x 500-rep main simulation (128,000 datasets)
-│   ├── ACQ_sim_sensitivity.R    # Study 2: 16-cell x 200-rep 5-pt MLR/WLSMV + censored ARS study
-│   ├── ACQ_empirical_BIG5.R     # Study 3: OpenPsychometrics IPIP Big Five illustration (N = 11,747)
-│   └── ACQ_analyze_and_plot.R   # Builds Tables 1–8c, APA 7 Word table pack, Markdown summary, Fig 1–4
+│   ├── ACQ_sim_s4_followup.R    # Study 1 follow-up: 16-cell x 200-rep S3 vs. S4 keying-specific RI (3,200 datasets)
+│   ├── ACQ_sim_sensitivity.R    # Study 2: 16-cell x 200-rep 5-pt MLR/WLSMV + variance-matched left-censored ARS
+│   ├── ACQ_empirical_BIG5.R     # Study 3: OpenPsychometrics IPIP Big Five illustration (full N=11,747 + balanced N=4,494)
+│   └── ACQ_analyze_and_plot.R   # Builds Tables 1–8d, APA 7 Word table pack, Markdown summary, and Figures 1–4
 ├── results/
 │   ├── ACQ_main_summary.csv             # 256-cell summary from Study 1
-│   ├── ACQ_sensitivity_summary.csv      # 16-cell summary from Study 2
-│   ├── BIG5_empirical_reliability.csv   # Study 3 reliability and item-total diagnostics
-│   ├── BIG5_empirical_fit_and_means.csv # Study 3 invariance fit, RI variances, and latent means
-│   └── ACQ_Results_Summary.md           # Combined Markdown tables and integrity checks
+│   ├── ACQ_s4_followup_summary.csv      # 16-cell S3 vs. S4 summary from Study 1 follow-up
+│   ├── ACQ_sensitivity_summary.csv      # 16-cell summary from Study 2 (v2: variance-matched + nested WLSMV)
+│   ├── BIG5_empirical_acq_index.csv     # Study 3 strictly external 24-item ACQ index (full + balanced)
+│   ├── BIG5_empirical_reliability.csv   # Study 3 reliability and reverse-item item-total diagnostics
+│   ├── BIG5_empirical_fit_and_means.csv # Study 3 full-sample S1–S4 fit, RI variances/means, and latent means
+│   ├── BIG5_empirical_balanced.csv      # Study 3 balanced-subsample (US=1,500, GB=1,531, IN=1,463) sensitivity
+│   └── ACQ_Results_Summary.md           # Combined Markdown tables (Tables 1–8d) and integrity checks
 ├── tables/
-│   └── Table1_*.csv ... Table8c_*.csv   # 13 machine-readable summary tables
+│   └── Table1_*.csv ... Table8d_*.csv   # Machine-readable summary tables (15 tables + Table 5d cell detail)
 ├── figures/
 │   └── Fig1_*.{png,pdf} ... Fig5_*.{png,pdf} # Publication figures (300 dpi PNG + vector PDF)
 ├── docs/
-│   └── ACQ_sim_design.md                # Initial ADEMP design specification (v1)
+│   └── ACQ_sim_design.md                # Initial ADEMP design specification
 ├── LICENSE
 └── .gitignore
 ```
@@ -46,27 +51,31 @@ All analyses were run under:
 
 ## Reproducing the Results
 
-1. **Regenerate all tables, figures, and summaries directly from cached simulation outputs** (fast, ~15 s):
+1. **Regenerate all tables, figures (Figs 1–4), and summaries from cached outputs** (~15 s):
    ```bash
-   # Place ACQ_main_summary.csv, ACQ_sensitivity_summary.csv, and empirical/BIG5_empirical_*.csv
-   # in the working directory (or run from a copy containing scripts/ + results/).
+   # Place results/*.csv (and empirical/BIG5_empirical_*.csv) in the working directory
    Rscript scripts/ACQ_analyze_and_plot.R
    ```
-   *(Note: `ACQ_analyze_and_plot.R` expects `ACQ_main_summary.csv`, `ACQ_sensitivity_summary.csv`, and `empirical/BIG5_empirical_*.csv` in the working directory.)*
 
-2. **Re-run Study 1 (Main Monte Carlo Simulation: 256 cells × 500 replications):**
+2. **Re-run Study 1 (Main Simulation: 256 cells × 500 replications):**
    ```bash
    Rscript scripts/ACQ_sim_pilot.R smoke256   # Quick check: 256 cells x 5 reps
    Rscript scripts/ACQ_sim_pilot.R main 500   # Full run (~425 CPU-hours; resume-on-restart)
    ```
 
-3. **Re-run Study 2 (Sensitivity Study: 16 cells × 200 replications):**
+3. **Re-run Study 1 Follow-Up (S3 vs. S4 Keying-Specific RI: 16 cells × 200 replications):**
    ```bash
-   Rscript scripts/ACQ_sim_sensitivity.R micro # Quick check: 4 cells x 2 reps
-   Rscript scripts/ACQ_sim_sensitivity.R run   # Full run (~12.5 CPU-hours; resume-on-restart)
+   Rscript scripts/ACQ_sim_s4_followup.R micro # Quick check: 4 cells x 2 reps
+   Rscript scripts/ACQ_sim_s4_followup.R run   # Full run (~4.5 CPU-hours; resume-on-restart)
    ```
 
-4. **Re-run Study 3 (Empirical Illustration: OpenPsychometrics IPIP Big Five):**
+4. **Re-run Study 2 (5-Point Ordinal Sensitivity: 16 cells × 200 replications):**
+   ```bash
+   Rscript scripts/ACQ_sim_sensitivity.R micro # Quick check: 4 cells x 2 reps
+   Rscript scripts/ACQ_sim_sensitivity.R run   # Full run (~127.5 min on 5 cores; resume-on-restart)
+   ```
+
+5. **Re-run Study 3 (Empirical Illustration: OpenPsychometrics IPIP Big Five):**
    Raw participant data are **not** redistributed in this repository. To reproduce Study 3:
    - Download `BIG5.zip` directly from OpenPsychometrics (`https://openpsychometrics.org/_rawdata/`).
    - Unzip it to `empirical/BIG5/` (containing `data.csv` and `codebook.txt`).
@@ -77,6 +86,6 @@ All analyses were run under:
 
 ## Notes on Reproducibility
 
-- Fixed `L'Ecuyer-CMRG` per-cell random seeds are built into both simulation scripts.
-- In Study 2 (`scripts/ACQ_sim_sensitivity.R`), the right-censored normal ARS scaling constant `sqrt(1 - 1/(2*pi))` (~0.917) preserves the exact `1:2:4` variance ratio across groups while generating group ARS SDs of `(0.191, 0.270, 0.382)` and means of `(0.131, 0.185, 0.261)` (`G3 − G1 = 0.131`).
-- No institutional review board approval was required for Study 3 because it analyzes a publicly available, anonymized archival dataset.
+- Fixed `L'Ecuyer-CMRG` per-cell/per-replication random seeds are built into all simulation scripts (`20260500L` main, `20260400L` S4 follow-up, `20260200L` sensitivity).
+- Study 2 (`scripts/ACQ_sim_sensitivity.R`) scales the left-censored-at-zero (rectified normal) ARS variable by the exact half-normal standard deviation `sqrt(0.5 - 1/(2*pi))` (~0.5838), matching the symmetric normal group ARS SDs `(0.300, 0.424, 0.600)` while yielding `G3 − G1 = 0.205`. Under WLSMV (`parameterization = "delta"`, Wu & Estabrook, 2016), partial-scalar searches rank candidate items by summed threshold `lavTestScore` χ² and free `item~1` (strictly nested between metric and scalar models; 100% convergence).
+- Study 3 uses a strictly non-overlapping 24-item external balanced ACQ index (12 domain-matched item pairs outside the 12-item CFA scale) and includes a balanced US subsample sensitivity check (`set.seed(2026)`, `US = 1,500`, `GB = 1,531`, `IN = 1,463`). No institutional review board approval was required because it analyzes a publicly available, anonymized archival dataset.

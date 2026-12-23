@@ -1,10 +1,20 @@
-# ACQ x MG-CFA Main Simulation, Sensitivity, and Empirical Results
+# ACQ x MG-CFA Main Simulation, Follow-Up, Sensitivity, and Empirical Results
 
-## Integrity & Convergence (Main Study: 256 Cells x 500 Reps = 128,000 Datasets)
+## Integrity & Convergence
+### Main Study (256 Cells x 500 Reps = 128,000 Datasets)
 - Cells: **256 / 256** (500 replications each, fixed `L'Ecuyer-CMRG` seed `20260500L`)
 - Total errors: **0** | Total warnings: **34** (across 18 cells) | Nonconvergence: **0.000%** across all strategies/stages
 - Total compute: **425.36 CPU-hours**
 - Average MCSEs: S1 (bias=0.009, Type I=0.015, cov=0.017); S2 (bias=0.008, Type I=0.015, cov=0.016); S3 (bias=0.006, Type I=0.010, cov=0.014)
+
+### Study 1 S3 vs. S4 Follow-Up (16 Cells x 200 Reps = 3,200 Datasets)
+- Cells: **16 / 16** (200 replications each) | Total errors: **0** | Total warnings: **0** | Convergence: **100.0%** | S4 Admissibility: **100.0%**
+- Average MCSEs: S3 (bias=0.010, Type I=0.018, cov=0.025); S4 (bias=0.011, Type I=0.016, cov=0.021)
+
+### Study 2 Sensitivity (16 Cells x 200 Reps = 3,200 Datasets; 5-pt MLR vs. WLSMV x Normal vs. Left-Censored ARS)
+- Cells: **16 / 16** (200 replications each) | Total errors: **0** | Total warnings: **32** | Convergence: **100.0%** (strictly nested WLSMV `item~1` freeing)
+- Variance-matched left-censored-at-zero ARS (`c = sqrt(1/2 - 1/(2*pi)) = 0.584`): exact target SDs `(0.300, 0.424, 0.600)`, induced means `(0.205, 0.290, 0.410; G3 - G1 = 0.205)`
+- Average MCSEs: S1 (bias=0.013, Type I=0.026, cov=0.031); S2 (bias=0.013, Type I=0.028, cov=0.031); S3 (bias=0.010, Type I=0.015, cov=0.020)
 
 ## Table 1: Overall and Split by phi x ARS Loading Structure
 |Block                     |Strategy      |Adm (C) |Adm (PS) |Max r |r > 1 |CFI   |Met OK |Sca OK |Freed |TPR   |FDR   |NW Freed |Type I |Bias   |SD    |MAD   |RMSE  |95% Cov |
@@ -145,6 +155,20 @@
 |Unequal  |0, .15, .30 |No true NI      |-0.141 |0.186 |0.091  |0.756   |
 |Unequal  |0, .15, .30 |True NI (+0.40) |-0.086 |0.188 |0.089  |0.776   |
 
+## Table 5d: Study 1 Follow-Up — S3 (Fixed RI) vs. S4 (Keying-Specific RI) (16 x 200 = 3,200 Datasets)
+*Note.* 0 errors, 0 warnings, 100% convergence, 100% S4 admissibility. Under `J = 3, mixed, unequal, ni = yes`, S4 removes BC2's downward over-correction and unmasks BC1's upward wrong-anchor bias (`+0.194`, `FDR = .552`) previously masked by cancelling errors in S3 (`+0.014`). Full 16-cell breakdown: `tables/Table5d_Study1_S3_vs_S4_Cells.csv`.
+
+|ARS Load |True NI         |Strategy               |Adm (C) |Adm (PS) |CFI   |Sca OK |TPR   |FDR   |Type I |Bias   |SD    |RMSE  |95% Cov |a_nw M |a_nw SD |
+|:--------|:---------------|:----------------------|:-------|:--------|:-----|:------|:-----|:-----|:------|:------|:-----|:-----|:-------|:------|:-------|
+|Equal    |No true NI      |S3: RI-MG-CFA          |1.000   |1.000    |0.995 |0.988  |—     |0.013 |0.051  |-0.030 |0.119 |0.123 |0.948   |—      |—       |
+|Equal    |No true NI      |S4: Keying-Specific RI |1.000   |1.000    |0.995 |0.988  |—     |0.013 |0.041  |-0.026 |0.129 |0.132 |0.945   |1.042  |0.196   |
+|Equal    |True NI (+0.40) |S3: RI-MG-CFA          |0.999   |1.000    |0.995 |0.033  |0.584 |0.159 |0.056  |0.056  |0.168 |0.180 |0.828   |—      |—       |
+|Equal    |True NI (+0.40) |S4: Keying-Specific RI |1.000   |1.000    |0.995 |0.034  |0.579 |0.163 |0.064  |0.074  |0.183 |0.199 |0.828   |1.089  |0.214   |
+|Unequal  |No true NI      |S3: RI-MG-CFA          |0.984   |1.000    |0.989 |0.985  |—     |0.015 |0.085  |-0.137 |0.119 |0.181 |0.785   |—      |—       |
+|Unequal  |No true NI      |S4: Keying-Specific RI |1.000   |1.000    |0.995 |0.980  |—     |0.020 |0.061  |-0.018 |0.124 |0.125 |0.944   |1.693  |0.254   |
+|Unequal  |True NI (+0.40) |S3: RI-MG-CFA          |0.990   |1.000    |0.988 |0.033  |0.586 |0.166 |0.081  |-0.077 |0.160 |0.186 |0.794   |—      |—       |
+|Unequal  |True NI (+0.40) |S4: Keying-Specific RI |1.000   |1.000    |0.995 |0.046  |0.568 |0.176 |0.054  |0.080  |0.179 |0.202 |0.819   |1.746  |0.271   |
+
 ## Table 6: Top Design-Factor Effect Sizes (Partial eta-squared >= .05)
 |Term            |S1_metric_ok |S1_fdr |S1_bias3 |S1_r_gt_1 |S2_bias3 |S3_fdr |S3_bias3 |S3_cover3 |
 |:---------------|:------------|:------|:--------|:---------|:--------|:------|:--------|:---------|
@@ -182,23 +206,25 @@
 |acqvar:phi      |0.068        |0.003  |0.000    |0.020     |0.001    |0.000  |0.000    |0.000     |
 |n:arsload       |0.007        |0.000  |0.001    |0.019     |0.004    |0.000  |0.005    |0.057     |
 
-## Table 7: Sensitivity Study (5-pt MLR vs. WLSMV x Normal vs. Right-Censored ARS; 16 x 200 = 3,200 datasets)
-|Estimator  |ARS Dist |Strategy      |Conv (PS) |Sca OK |TPR   |FDR   |NW Freed |Bias  |RMSE  |Type I |95% Cov |
-|:----------|:--------|:-------------|:---------|:------|:-----|:-----|:--------|:-----|:-----|:------|:-------|
-|MLR_5cat   |censored |S1: Naive     |1.000     |0.369  |0.892 |0.198 |0.139    |0.102 |0.192 |0.091  |0.828   |
-|MLR_5cat   |censored |S2: Delete NW |1.000     |0.481  |0.593 |0.166 |0.000    |0.219 |0.285 |0.099  |0.671   |
-|MLR_5cat   |censored |S3: RI-MG-CFA |1.000     |0.501  |0.712 |0.053 |0.007    |0.008 |0.152 |0.055  |0.905   |
-|MLR_5cat   |normal   |S1: Naive     |1.000     |0.130  |0.843 |0.553 |0.479    |0.273 |0.397 |0.269  |0.391   |
-|MLR_5cat   |normal   |S2: Delete NW |1.000     |0.476  |0.566 |0.161 |0.000    |0.393 |0.434 |0.309  |0.270   |
-|MLR_5cat   |normal   |S3: RI-MG-CFA |1.000     |0.526  |0.601 |0.064 |0.003    |0.009 |0.152 |0.048  |0.895   |
-|WLSMV_5cat |censored |S1: Naive     |1.000     |0.435  |0.604 |0.200 |0.182    |0.138 |0.220 |0.068  |0.770   |
-|WLSMV_5cat |censored |S2: Delete NW |1.000     |0.479  |0.502 |0.220 |0.000    |0.280 |0.337 |0.092  |0.605   |
-|WLSMV_5cat |censored |S3: RI-MG-CFA |1.000     |0.516  |0.605 |0.084 |0.007    |0.041 |0.157 |0.045  |0.896   |
-|WLSMV_5cat |normal   |S1: Naive     |0.657     |0.475  |0.105 |0.455 |0.445    |0.388 |0.431 |0.322  |0.272   |
-|WLSMV_5cat |normal   |S2: Delete NW |1.000     |0.499  |0.506 |0.187 |0.000    |0.490 |0.535 |0.366  |0.196   |
-|WLSMV_5cat |normal   |S3: RI-MG-CFA |1.000     |0.566  |0.497 |0.079 |0.014    |0.060 |0.174 |0.041  |0.869   |
+## Table 7: Sensitivity Study (5-pt MLR vs. WLSMV x Normal vs. Left-Censored ARS; 16 x 200 = 3,200 Datasets)
+|Estimator  |ARS Dist |Strategy      |Conv (PS) |Adm (PS) |Sca OK |TPR   |FDR   |NW Freed |Bias   |RMSE  |Type I |95% Cov |
+|:----------|:--------|:-------------|:---------|:--------|:------|:-----|:-----|:--------|:------|:-----|:------|:-------|
+|MLR_5cat   |normal   |S1: Naive     |1.000     |1.000    |0.153  |0.853 |0.531 |0.458    |0.278  |0.408 |0.258  |0.370   |
+|MLR_5cat   |normal   |S2: Delete NW |1.000     |1.000    |0.485  |0.570 |0.155 |0.000    |0.396  |0.437 |0.299  |0.275   |
+|MLR_5cat   |normal   |S3: RI-MG-CFA |1.000     |1.000    |0.521  |0.611 |0.063 |0.006    |0.007  |0.154 |0.045  |0.886   |
+|MLR_5cat   |censored |S1: Naive     |1.000     |1.000    |0.372  |0.820 |0.208 |0.149    |0.159  |0.227 |0.110  |0.745   |
+|MLR_5cat   |censored |S2: Delete NW |1.000     |1.000    |0.490  |0.584 |0.146 |0.000    |0.233  |0.289 |0.117  |0.621   |
+|MLR_5cat   |censored |S3: RI-MG-CFA |1.000     |1.000    |0.517  |0.654 |0.048 |0.005    |-0.001 |0.141 |0.037  |0.920   |
+|WLSMV_5cat |normal   |S1: Naive     |1.000     |0.999    |0.446  |0.224 |0.428 |0.410    |0.387  |0.420 |0.261  |0.264   |
+|WLSMV_5cat |normal   |S2: Delete NW |1.000     |1.000    |0.476  |0.521 |0.196 |0.000    |0.474  |0.511 |0.320  |0.186   |
+|WLSMV_5cat |normal   |S3: RI-MG-CFA |1.000     |1.000    |0.559  |0.508 |0.080 |0.012    |0.048  |0.165 |0.044  |0.886   |
+|WLSMV_5cat |censored |S1: Naive     |1.000     |1.000    |0.718  |0.196 |0.130 |0.122    |0.229  |0.275 |0.111  |0.599   |
+|WLSMV_5cat |censored |S2: Delete NW |1.000     |1.000    |0.484  |0.571 |0.161 |0.000    |0.296  |0.348 |0.147  |0.541   |
+|WLSMV_5cat |censored |S3: RI-MG-CFA |1.000     |1.000    |0.551  |0.491 |0.084 |0.016    |0.049  |0.165 |0.065  |0.894   |
 
-## Table 8a: Empirical BIG5 Reliability & Reverse-Item Flagging
+## Table 8a: Empirical BIG5 Reliability & Reverse-Item Flagging (N = 11,747)
+*Note.* Strictly non-overlapping external 24-item balanced ACQ index (midpoint = 3.00): US = 3.026 (SD = 0.249), GB = 3.034 (0.254), IN = 3.067 (0.318); Welch *F*(2.0, 2480.1) = 11.68, *p* = 8.89e-06.
+
 |Country |    N|Factor            |NW Item |α (4-item) |α (3-pos) |r_it (NW) |Flag (<.20) |
 |:-------|----:|:-----------------|:-------|:----------|:---------|:---------|:-----------|
 |US      | 8753|Extraversion      |E2      |0.822      |0.789     |0.620     |No          |
@@ -211,34 +237,56 @@
 |IN      | 1463|Agreeableness     |A1      |0.264      |0.462     |-0.015    |Yes         |
 |IN      | 1463|Conscientiousness |C2      |0.506      |0.532     |0.218     |No          |
 
-## Table 8b: Empirical BIG5 Invariance Fit & RI Variances
-|Estimator |Strategy      |Max r |CFI (C) |RMSEA (C) |ΔCFI (M) |ΔCFI (S) | Freed|Items  |CFI (PS) |RI Var US |RI Var GB |RI Var IN |
-|:---------|:-------------|:-----|:-------|:---------|:--------|:--------|-----:|:------|:--------|:---------|:---------|:---------|
-|MLR       |S1: Naive     |0.636 |0.898   |0.068     |-0.006   |-0.039   |     2|A1, C5 |0.884    |—         |—         |—         |
-|MLR       |S2: Delete NW |0.646 |0.893   |0.083     |-0.000   |-0.022   |     1|C5     |0.885    |—         |—         |—         |
-|MLR       |S3: RI-MG-CFA |0.382 |0.907   |0.066     |-0.001   |-0.035   |     2|A1, C5 |0.898    |0.029     |0.035     |0.076     |
-|WLSMV     |S1: Naive     |0.572 |0.922   |0.097     |-0.009   |-0.012   |     1|A1     |0.908    |—         |—         |—         |
-|WLSMV     |S2: Delete NW |0.584 |0.919   |0.116     |-0.005   |-0.009   |     0|none   |0.905    |—         |—         |—         |
-|WLSMV     |S3: RI-MG-CFA |0.542 |0.928   |0.094     |-0.007   |-0.016   |     1|A1     |0.915    |0.032     |0.041     |0.094     |
+## Table 8b: Empirical BIG5 Invariance Fit, RI Variances, and RI Means (Full Sample, S1-S4)
+*Note.* Strictly nested `item~1` freeing under both MLR and WLSMV (100% convergence, zero fallback). RI Means shown are partial-scalar (full-scalar GB/IN: MLR S3 = -0.030/0.159, S4 = -0.050/0.188; WLSMV S3 = -0.030/0.074, S4 = -0.055/0.116). S4 `a_nw`: MLR = -0.053 (SE = 0.066), WLSMV = 0.101 (SE = 0.051; configural adm = FALSE).
 
-## Table 8c: Empirical BIG5 Latent Mean Differences (Ref: US = 0)
-|Estimator |Strategy      |Factor            |GB − US |IN − US |IN CI Lo |IN CI Hi |
-|:---------|:-------------|:-----------------|:-------|:-------|:--------|:--------|
-|MLR       |S1: Naive     |Extraversion      |-0.001  |-0.010  |-0.068   |0.047    |
-|MLR       |S1: Naive     |Agreeableness     |-0.194  |0.159   |0.101    |0.216    |
-|MLR       |S1: Naive     |Conscientiousness |-0.230  |-0.200  |-0.279   |-0.121   |
-|MLR       |S2: Delete NW |Extraversion      |-0.014  |0.029   |-0.031   |0.088    |
-|MLR       |S2: Delete NW |Agreeableness     |-0.195  |0.161   |0.103    |0.220    |
-|MLR       |S2: Delete NW |Conscientiousness |-0.275  |-0.304  |-0.383   |-0.224   |
-|MLR       |S3: RI-MG-CFA |Extraversion      |0.029   |-0.007  |-0.066   |0.051    |
-|MLR       |S3: RI-MG-CFA |Agreeableness     |-0.138  |0.185   |0.116    |0.253    |
-|MLR       |S3: RI-MG-CFA |Conscientiousness |-0.186  |-0.164  |-0.241   |-0.087   |
-|WLSMV     |S1: Naive     |Extraversion      |-0.002  |0.000   |-0.062   |0.062    |
-|WLSMV     |S1: Naive     |Agreeableness     |-0.174  |0.130   |0.065    |0.196    |
-|WLSMV     |S1: Naive     |Conscientiousness |-0.233  |0.158   |0.092    |0.224    |
-|WLSMV     |S2: Delete NW |Extraversion      |-0.014  |0.042   |-0.021   |0.106    |
-|WLSMV     |S2: Delete NW |Agreeableness     |-0.172  |0.171   |0.101    |0.241    |
-|WLSMV     |S2: Delete NW |Conscientiousness |-0.292  |0.109   |0.036    |0.183    |
-|WLSMV     |S3: RI-MG-CFA |Extraversion      |0.031   |-0.033  |-0.097   |0.031    |
-|WLSMV     |S3: RI-MG-CFA |Agreeableness     |-0.106  |0.086   |0.013    |0.159    |
-|WLSMV     |S3: RI-MG-CFA |Conscientiousness |-0.189  |0.133   |0.064    |0.202    |
+|Estimator |Strategy               |Max r |CFI (C) |ΔCFI (M) |ΔCFI (S) |Freed |Items  |CFI (PS) |RI Var (US/GB/IN) |RI Mean GB |RI Mean IN |
+|:---------|:----------------------|:-----|:-------|:--------|:--------|:-----|:------|:--------|:-----------------|:----------|:----------|
+|MLR       |S1: Naive              |0.636 |0.898   |-0.006   |-0.039   |2     |A1, C5 |0.884    |—                 |—          |—          |
+|MLR       |S2: Delete NW          |0.646 |0.893   |-0.000   |-0.022   |1     |C5     |0.885    |—                 |—          |—          |
+|MLR       |S3: RI-MG-CFA          |0.382 |0.907   |-0.001   |-0.035   |2     |A1, C5 |0.898    |0.029/0.035/0.076 |-0.047     |-0.015     |
+|MLR       |S4: Keying-Specific RI |0.393 |0.912   |-0.001   |-0.037   |2     |A1, C5 |0.903    |0.089/0.115/0.173 |-0.081     |-0.053     |
+|WLSMV     |S1: Naive              |0.572 |0.922   |-0.009   |-0.012   |1     |A1     |0.908    |—                 |—          |—          |
+|WLSMV     |S2: Delete NW          |0.584 |0.919   |-0.005   |-0.009   |0     |none   |0.905    |—                 |—          |—          |
+|WLSMV     |S3: RI-MG-CFA          |0.542 |0.928   |-0.007   |-0.016   |1     |A1     |0.915    |0.032/0.041/0.094 |-0.051     |0.037      |
+|WLSMV     |S4: Keying-Specific RI |0.427 |0.932   |-0.007   |-0.017   |1     |A1     |0.919    |0.078/0.102/0.189 |-0.086     |0.059      |
+
+## Table 8c: Empirical BIG5 Latent Mean Differences (Ref: US = 0, Partial Scalar, Full Sample)
+|Estimator |Strategy               |Factor            |GB − US |IN − US |IN CI Lo |IN CI Hi |
+|:---------|:----------------------|:-----------------|:-------|:-------|:--------|:--------|
+|MLR       |S1: Naive              |Extraversion      |-0.001  |-0.010  |-0.068   |0.047    |
+|MLR       |S1: Naive              |Agreeableness     |-0.194  |0.159   |0.101    |0.216    |
+|MLR       |S1: Naive              |Conscientiousness |-0.230  |-0.200  |-0.279   |-0.121   |
+|MLR       |S2: Delete NW          |Extraversion      |-0.014  |0.029   |-0.031   |0.088    |
+|MLR       |S2: Delete NW          |Agreeableness     |-0.195  |0.161   |0.103    |0.220    |
+|MLR       |S2: Delete NW          |Conscientiousness |-0.275  |-0.304  |-0.383   |-0.224   |
+|MLR       |S3: RI-MG-CFA          |Extraversion      |0.029   |-0.007  |-0.066   |0.051    |
+|MLR       |S3: RI-MG-CFA          |Agreeableness     |-0.138  |0.185   |0.116    |0.253    |
+|MLR       |S3: RI-MG-CFA          |Conscientiousness |-0.186  |-0.164  |-0.241   |-0.087   |
+|MLR       |S4: Keying-Specific RI |Extraversion      |0.071   |0.031   |-0.038   |0.100    |
+|MLR       |S4: Keying-Specific RI |Agreeableness     |-0.100  |0.250   |0.158    |0.342    |
+|MLR       |S4: Keying-Specific RI |Conscientiousness |-0.124  |-0.112  |-0.205   |-0.020   |
+|WLSMV     |S1: Naive              |Extraversion      |-0.002  |0.000   |-0.062   |0.062    |
+|WLSMV     |S1: Naive              |Agreeableness     |-0.174  |0.130   |0.065    |0.196    |
+|WLSMV     |S1: Naive              |Conscientiousness |-0.233  |0.158   |0.092    |0.224    |
+|WLSMV     |S2: Delete NW          |Extraversion      |-0.014  |0.042   |-0.021   |0.106    |
+|WLSMV     |S2: Delete NW          |Agreeableness     |-0.172  |0.171   |0.101    |0.241    |
+|WLSMV     |S2: Delete NW          |Conscientiousness |-0.292  |0.109   |0.036    |0.183    |
+|WLSMV     |S3: RI-MG-CFA          |Extraversion      |0.031   |-0.033  |-0.097   |0.031    |
+|WLSMV     |S3: RI-MG-CFA          |Agreeableness     |-0.106  |0.086   |0.013    |0.159    |
+|WLSMV     |S3: RI-MG-CFA          |Conscientiousness |-0.189  |0.133   |0.064    |0.202    |
+|WLSMV     |S4: Keying-Specific RI |Extraversion      |0.078   |-0.071  |-0.144   |0.003    |
+|WLSMV     |S4: Keying-Specific RI |Agreeableness     |-0.055  |0.069   |-0.021   |0.160    |
+|WLSMV     |S4: Keying-Specific RI |Conscientiousness |-0.131  |0.107   |0.024    |0.189    |
+
+## Table 8d: Empirical BIG5 Balanced-Subsample Sensitivity Check (US = 1,500, GB = 1,531, IN = 1,463; N = 4,494)
+|Estimator |Strategy               |Adm (C/S/PS) |CFI (C) |ΔCFI (M) |ΔCFI (S) |Freed |Items          |CFI (PS) |IN − US Extraversion |IN − US Agreeableness |IN − US Conscientiousness |
+|:---------|:----------------------|:------------|:-------|:--------|:--------|:-----|:--------------|:--------|:--------------------|:---------------------|:-------------------------|
+|MLR       |S1: Naive              |T/T/T        |0.884   |-0.017   |-0.102   |4     |A1, C5, A2, E2 |0.859    |0.039                |0.201                 |-0.220                    |
+|MLR       |S2: Delete NW          |T/T/T        |0.887   |-0.006   |-0.050   |2     |C5, A2         |0.875    |0.047                |0.207                 |-0.298                    |
+|MLR       |S3: RI-MG-CFA          |T/T/T        |0.892   |-0.006   |-0.086   |4     |A1, C5, A2, C2 |0.883    |-0.093               |0.037                 |-0.565                    |
+|MLR       |S4: Keying-Specific RI |T/T/T        |0.901   |-0.008   |-0.095   |4     |A1, C5, A2, C2 |0.891    |-0.237               |-0.122                |-0.834                    |
+|WLSMV     |S1: Naive              |T/T/T        |0.905   |-0.025   |-0.044   |2     |A1, C5         |0.870    |0.016                |0.122                 |-0.173                    |
+|WLSMV     |S2: Delete NW          |T/T/T        |0.908   |-0.009   |-0.034   |2     |C5, A2         |0.900    |0.068                |0.432                 |-0.281                    |
+|WLSMV     |S3: RI-MG-CFA          |T/T/T        |0.914   |-0.017   |-0.050   |3     |A1, C1, A2     |0.895    |-0.039               |0.275                 |0.235                     |
+|WLSMV     |S4: Keying-Specific RI |F/F/T        |0.920   |-0.015   |-0.039   |3     |C5, A1, A2     |0.899    |-0.009               |0.395                 |-0.120                    |
