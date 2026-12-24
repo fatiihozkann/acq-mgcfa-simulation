@@ -1,5 +1,7 @@
 # When Acquiescence Masquerades as Poor Psychometrics: Replication Archive
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25548821.svg)](https://doi.org/10.5281/zenodo.25548821) [![Release](https://img.shields.io/github/v/release/fatiihozkann/acq-mgcfa-simulation?style=flat-square)](https://github.com/fatiihozkann/acq-mgcfa-simulation/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+
 Replication scripts, cell-level simulation summaries, formatted tables, and vector figures accompanying:
 
 > Ozkan, F. (2026). *When acquiescence masquerades as poor psychometrics: Unmodeled response style, misleading measurement decisions, and random-intercept MG-CFA in short multidimensional scales*. Manuscript submitted for publication.
@@ -9,6 +11,10 @@ Replication scripts, cell-level simulation summaries, formatted tables, and vect
 - **Zenodo Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.25548821](https://doi.org/10.5281/zenodo.25548821)
 - **Contact:** fozkan@central.uh.edu
 - **License:** MIT (code and documentation)
+
+## Overview Figure
+
+![RQ1 reliability and admissibility under unmodeled acquiescence](figures/Fig1_RQ1_Reliability_and_Admissibility.png)
 
 ## Repository Structure
 
