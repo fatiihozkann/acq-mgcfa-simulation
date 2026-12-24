@@ -4,7 +4,7 @@
 
 Replication scripts, cell-level simulation summaries, formatted tables, and vector figures accompanying:
 
-> Ozkan, F. (2026). *When acquiescence masquerades as poor psychometrics: Unmodeled response style, misleading measurement decisions, and random-intercept MG-CFA in short multidimensional scales*. Manuscript submitted for publication.
+> Ozkan, F. (2026). *When acquiescence masquerades as poor psychometrics: Unmodeled response style, misleading measurement decisions, and random-intercept MG-CFA in short multidimensional scales*. Manuscript in preparation.
 
 - **Author:** Fatih Ozkan, Department of Behavioral and Social Sciences, Tilman J. Fertitta Family College of Medicine, University of Houston, Houston, TX, USA
 - **ORCID:** [https://orcid.org/0000-0002-0762-1091](https://orcid.org/0000-0002-0762-1091)
