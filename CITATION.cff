@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this replication archive, please cite it as below."
+type: software
+title: "When Acquiescence Masquerades as Poor Psychometrics: Replication Archive"
+version: 1.1.0
+date-released: 2026-12-23
+doi: 10.5281/zenodo.25548821
+license: MIT
+repository-code: "https://github.com/fatiihozkann/acq-mgcfa-simulation"
+authors:
+  - family-names: "Ozkan"
+    given-names: "Fatih"
+    orcid: "https://orcid.org/0000-0002-0762-1091"
+    affiliation: "University of Houston"
+keywords:
+  - psychometrics
+  - acquiescence
+  - measurement invariance
+  - multigroup CFA
+  - simulation
